@@ -4,7 +4,7 @@
 [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the
 JD Edwards EnterpriseOne Application Interface Services (AIS) Server REST APIs
 to sync data about users and roles. Check out
-[Baton](https://github.com/conductorone/baton) to learn more about the project
+[Baton](https://github.com/conductorone/baton-sdk) to learn more about the project
 in general.
 
 # Getting Started
@@ -26,14 +26,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_USERNAME=jdeUsername BATON_PASSWORD=jdePassword BATON_AIS_URL=https://your_ais_server:port baton-jd-edwards ghcr.io/conductorone/baton-jd-edwards:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_USERNAME=jdeUsername BATON_PASSWORD=jdePassword BATON_AIS_URL=https://your_ais_server:port baton-jd-edwards public.ecr.aws/conductorone/baton-jd-edwards:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-jd-edwards/cmd/baton-jd-edwards@main
 
 BATON_USERNAME=jdeUsername BATON_PASSWORD=jdePassword BATON_AIS_URL=https://your_ais_server:port baton-jd-edwards
